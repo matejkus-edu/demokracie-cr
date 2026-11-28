@@ -55,8 +55,7 @@ window.HARMONOGRAM = {
           k: "E1", t: "Založení politických stran a tvorba programu (dokončení programu)",
           ukoly: [
             { kde: "hodina", t: "Dokončíte 3 programové priority se zdůvodněním a konkrétním opatřením.", vaha: 20 },
-            { kde: "hodina", t: "Vlajkový zákon: dokončíte ho na papír podle šablony věcného záměru. Papír s prioritami a vlajkovým zákonem vyfotíte do Classroomu.", vaha: 30 },
-            { kde: "hodina", t: "Priority a vlajkový zákon přepíšete do profilu strany (podle rozdělení úkolů).", odkaz: ["#strana", "Profil strany"] }
+            { kde: "hodina", t: "Vlajkový zákon: dokončíte ho na papír podle šablony věcného záměru. Papír s prioritami a vlajkovým zákonem vyfotíte do Classroomu.", vaha: 30 }
           ]
         },
         {
