@@ -23,7 +23,7 @@ window.HARMONOGRAM = {
     {
       t: "Formy vlády (4.3)",
       hodiny: { L1C: ["2026-11-02"], L1B: ["2026-11-03"] },
-      teorie: ["https://matejkus-edu.github.io/politicke-systemy/", "Schéma forem vlády"]
+      teorie: ["https://matejkus-edu.github.io/politicke-systemy/formy-vlady.html", "Formy vlády"]
     },
     {
       t: "Politický systém ČR: ústavní instituce a dělba moci (4.4)",
