@@ -31,8 +31,9 @@ window.HARMONOGRAM = {
       teorie: ["#mapa", "Dělba moci"]
     },
     {
-      t: "Politické strany, politici a jejich ideologické ukotvení (4.5)",
+      t: "Politické strany a jejich ideologické ukotvení (4.5)",
       hodiny: { L1C: ["2026-11-23"], L1B: ["2026-11-24"] },
+      teorie: ["https://matejkus-edu.github.io/politicke-systemy/strany-a-ideologie.html", "Strany a ideologie"],
       epizody: [
         {
           k: "E1", t: "Založení politických stran a tvorba programu",
