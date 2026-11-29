@@ -237,12 +237,13 @@
     function kdyUkol(x) {
       const u = x.u, od = proT(u.od), termin = proT(u.termin);
       if (u.kde === "hodina") {
+        // deník: jen kdy se píše (v poslední hodině epizody), bez uzávěrky
+        if (u.denik) return x.hodiny.length ? den(x.hodiny[x.hodiny.length - 1]) : "";
         let t = hodinyTxt(x.hodiny);
         if (termin) {
           const tm = d(termin), h0 = x.hodiny.length ? d(x.hodiny[x.hodiny.length - 1]) : null;
           t += h0 && stejnyDen(tm, h0) ? `, uzávěrka ve ${cas(tm)}` : `, uzávěrka ${kdy(tm)}`;
         }
-        if (u.denik && !termin) t += ", dopsat lze do 20:00";
         return t;
       }
       if (od && termin) return `od ${kdy(d(od))} do ${kdy(d(termin))}`;
