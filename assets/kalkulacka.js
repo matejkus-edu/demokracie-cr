@@ -267,10 +267,12 @@
         <h1>Tvoje shoda se stranami</h1>
         <p class="lead">Odpověděl(a) jsi na ${odpovezeno} z ${k.vyroky.length} výroků. Kalkulačka je jen jeden z podkladů pro rozhodnutí: podívej se i na profily stran, jejich program a kampaň.</p>
       </div></div>
+      <p class="kr-tip"><span class="kr-tip-i" aria-hidden="true">i</span><span><b>Klikni na kteroukoli stranu</b> a uvidíš, jak odpověděla na jednotlivé výroky a proč, vedle tvých odpovědí.</span></p>
       <ol class="kk-res">${ranky.map((r) => `<li style="--pc:${esc(r.s.p.barva || "#6B7689")}">
         <details>
           <summary><span class="kr-name"><b>${esc(r.s.nazev)}</b>${r.s.p.zkratka ? ` <span class="muted">${esc(r.s.p.zkratka)}</span>` : ""}</span>
-            <span class="kr-bar"><span style="width:${r.proc ?? 0}%"></span></span><span class="kr-pct">${r.proc == null ? "bez odpovědí" : r.proc + " %"}</span></summary>
+            <span class="kr-bar"><span style="width:${r.proc ?? 0}%"></span></span><span class="kr-pct">${r.proc == null ? "bez odpovědí" : r.proc + " %"}</span>
+            <span class="kr-open"><span class="kr-open-t">Odpovědi a zdůvodnění</span><span class="kr-open-h">Skrýt</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
           <div class="kr-detail">
             <p class="hint">Porovnání tvých odpovědí s odpověďmi strany. <a class="inl" href="#strany-${r.s.id}">Profil strany</a></p>
             <table class="kr-tab"><thead><tr><th>Výrok</th><th>Ty</th><th>Strana a její zdůvodnění</th></tr></thead><tbody>

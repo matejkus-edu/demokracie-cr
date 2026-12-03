@@ -823,7 +823,18 @@ a.cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .kk-nav { display: flex; justify-content: space-between; align-items: center; }
 .kk-res { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; max-width: 980px; }
 .kk-res > li { background: var(--surface); border: 1px solid var(--hair); border-left: 6px solid var(--pc); border-radius: 0 14px 14px 0; }
-.kk-res summary { display: grid; grid-template-columns: minmax(140px, 260px) minmax(0, 1fr) 90px; gap: 14px; align-items: center; padding: 14px 18px; cursor: pointer; list-style: none; }
+.kk-res summary { display: grid; grid-template-columns: minmax(140px, 260px) minmax(0, 1fr) 90px auto; gap: 14px; align-items: center; padding: 14px 18px; cursor: pointer; list-style: none; border-radius: 0 14px 14px 0; }
+.kk-res summary:hover { background: color-mix(in srgb, var(--pc) 7%, transparent); }
+.kk-res summary:focus-visible { outline: 2px solid var(--pc); outline-offset: 2px; }
+.kr-open { display: inline-flex; align-items: center; gap: 6px; justify-self: end; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.kk-res summary:hover .kr-open { border-color: var(--pc); }
+.kr-open svg { width: 12px; height: 12px; transition: transform .2s; }
+.kr-open-h { display: none; }
+.kk-res details[open] .kr-open svg { transform: rotate(180deg); }
+.kk-res details[open] .kr-open-t { display: none; }
+.kk-res details[open] .kr-open-h { display: inline; }
+.kr-tip { display: flex; gap: 10px; align-items: flex-start; max-width: 980px; margin: 0 0 14px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 12px; color: var(--ink); }
+.kr-tip-i { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--surface); font: italic 700 13px/1 Georgia, serif; margin-top: 1px; }
 .kk-res summary::-webkit-details-marker { display: none; }
 .kr-name b { font-weight: 900; font-size: 17px; }
 .kr-bar { height: 12px; background: var(--hair); border-radius: 999px; overflow: hidden; }
@@ -921,6 +932,7 @@ a.cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
   .kk-item { padding: 16px; }
   .kk-res summary { grid-template-columns: minmax(0, 1fr) 70px; }
   .kr-bar { grid-column: 1 / -1; grid-row: 2; }
+  .kr-open { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
   .kr-tab thead { display: none; }
   .kr-tab tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--hair); padding: 6px 0; }
   .kr-tab td { border: 0; padding: 2px 4px; }
