@@ -267,6 +267,7 @@
       <a href="#ukoly">Rozdělení úkolů</a>
       <a href="#deniky"${aktivni === "prehled" ? ' aria-current="page"' : ""}>Odevzdané deníky</a>
       <a href="#deniky-otazky"${aktivni === "otazky" ? ' aria-current="page"' : ""}>Otázky a termíny</a>
+      <a href="#hlasovani">Volby</a>
       <button type="button" class="subnav-out" data-odhlasit>Odhlásit se</button>
     </nav>`;
   }

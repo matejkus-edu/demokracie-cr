@@ -16,6 +16,8 @@ Studijní web pro Global Citizenship (H-GLC), třídy L1B a L1C, blok 4 Demokrac
 
 Simulační část používá Supabase (projekt `demokracie-cr`, region EU). Připojení je v `assets/supabase-config.js` (publikovatelný klíč je veřejný, oprávnění hlídají pravidla RLS v databázi). Žákovské účty zakládá serverová funkce `spravce`; přihlašovací kód má tvar `B07-LIPA-4821` a slouží zároveň jako heslo k účtu `b07@demokracie-cr.example.com`.
 
+**Volby** (`assets/hlasovani.js`): lístek `#hlasovani`, výsledky `#vysledky`. Okno voleb nastavuje učitel pro voliče každé třídy (`tridy.volby_od`, `tridy.volby_do`). Hlas se odevzdává funkcí `odvolit()` a ukládá do tabulky `hlasy` bez vazby na voliče a bez času; tabulka `odvolil` eviduje jen, kdo už hlasoval. Výsledky vrací funkce `vysledky_voleb()` jen jako součty a až po uzavření voleb. Mandáty se počítají v prohlížeči (d'Hondt, 200 křesel, hranice 5 %, při shodě podílů rozhoduje vyšší počet hlasů, pak los).
+
 ## Úpravy obsahu
 
 Obsah je oddělený od kódu, texty se upravují v datových souborech:

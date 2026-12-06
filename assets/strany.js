@@ -239,6 +239,18 @@
     prehled();
   }
 
+  /* tlačítka u přehledu stran: kalkulačka, hlasování (během voleb), výsledky (po volbách) */
+  function volbyOdkazy() {
+    const ja = S().profil, now = new Date(), tr = S().tridy || [];
+    const b = [];
+    if (S().kalkVidi && S().kalkVidi()) b.push('<a class="btn ghost" href="#kalkulacka">Volební kalkulačka</a>');
+    const moje = !ja.ucitel && ja.trida ? tr.find((t) => t.id === ja.trida) : null;
+    if (moje && moje.volby_od && moje.volby_do && now >= new Date(moje.volby_od) && now < new Date(moje.volby_do)) b.push(`<a class="btn" href="#hlasovani">${S().odvolil ? "Hlasování" : "Hlasovat"}</a>`);
+    if (ja.ucitel) b.push('<a class="btn ghost" href="#hlasovani">Správa voleb</a>');
+    if (tr.some((t) => t.volby_do && now >= new Date(t.volby_do))) b.push('<a class="btn ghost" href="#vysledky">Výsledky voleb</a>');
+    return b.length ? `<p class="kalk-link btnrow">${b.join("")}</p>` : "";
+  }
+
   function prehled() {
     const ja = S().profil;
     const vlastni = ja.trida || null;
@@ -261,7 +273,7 @@
         <div><p class="mine-t">Tvoje strana: <b>${esc(moje.nazev)}</b></p><p class="mine-s">${esc(stavText(moje))}</p></div>
         <div class="mine-a">${muzeUpravovat(moje) ? '<a class="btn" href="#strana">Upravit profil strany</a>' : ""}<a class="btn ghost" href="#ukoly">Rozdělení úkolů</a><a class="btn ghost" href="#strany-${moje.id}">Zobrazit profil</a></div>
       </div>` : ""}
-      ${S().kalkVidi && S().kalkVidi() ? '<p class="kalk-link"><a class="btn ghost" href="#kalkulacka">Volební kalkulačka</a></p>' : ""}
+      ${volbyOdkazy()}
       <div class="toolbar">
         <div class="seg" id="s-trida">${TRIDY.map((t) => `<button type="button" data-t="${t}" aria-pressed="${t === T}">Strany ${t}</button>`).join("")}</div>
         <span class="tb-label">${T === paralelni ? "Tyto strany volíš ty." : T === vlastni ? "Strany tvé třídy. Volí je paralelní třída." : ""}</span>
@@ -728,6 +740,7 @@
         <a href="#ukoly" aria-current="page">Rozdělení úkolů</a>
         <a href="#deniky">Odevzdané deníky</a>
         <a href="#deniky-otazky">Otázky a termíny</a>
+        <a href="#hlasovani">Volby</a>
         <button type="button" class="subnav-out" data-odhlasit>Odhlásit se</button>
       </nav>
       <div class="toolbar"><div class="seg" id="u-trida">${TRIDY.map((t) => `<button type="button" data-t="${t}" aria-pressed="${t === T}">${t}</button>`).join("")}</div></div>

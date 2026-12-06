@@ -82,7 +82,7 @@ window.HARMONOGRAM = {
             { kde: "hodina", t: "Deník, zápis 2.", denik: 2, vahaZak: 15 },
             { kde: "doma", t: "Každý individuálně projde profily stran z paralelní třídy.", od: "2026-12-06T23:59", termin: "2026-12-12T14:00", kratce: "Projít profily stran", odkaz: ["#strany", "Strany"] },
             { kde: "doma", t: "Každý individuálně vyplní volební kalkulačku jako volič.", od: "2026-12-06T23:59", termin: "2026-12-12T14:00", kratce: "Kalkulačka jako volič", odkaz: ["#kalkulacka-volic", "Kalkulačka"] },
-            { kde: "doma", t: "Každý individuálně odvolí: dá hlas jedné straně z paralelní třídy a na lístku uvede, se kterou stranou mu v kalkulačce vyšla největší shoda.", od: "2026-12-11T14:00", termin: "2026-12-12T14:00", kratce: "Volby", volby: true }
+            { kde: "doma", t: "Každý individuálně odvolí: dá hlas jedné straně z paralelní třídy a na lístku uvede, se kterou stranou mu v kalkulačce vyšla největší shoda.", od: "2026-12-11T14:00", termin: "2026-12-12T14:00", kratce: "Volby", volby: true, odkaz: ["#hlasovani", "Hlasovat"] }
           ]
         }
       ]
@@ -95,7 +95,7 @@ window.HARMONOGRAM = {
         {
           k: "E3", t: "Sestavení vlády a opozice",
           ukoly: [
-            { kde: "doma", t: "Po zveřejnění výsledků voleb si strany přepočítají mandáty a mohou začít neformálně vyjednávat o koalici.", od: "2026-12-12T14:00", volitelne: true },
+            { kde: "doma", t: "Po zveřejnění výsledků voleb strany projdou výsledky (hlasy i přepočet na mandáty) a mohou začít neformálně vyjednávat o koalici.", od: "2026-12-12T14:00", volitelne: true, odkaz: ["#vysledky", "Výsledky voleb"] },
             { kde: "hodina", t: "Strany potvrdí funkce, které si rozdělily v přípravě na povolební vyjednávání." },
             { kde: "hodina", t: "Koaliční strany podepíší koaliční smlouvu (aspoň 101 mandátů, premiér nebo premiérka, ministerstva) a zvolí společné programové priority a vlajkový zákon, který vláda předloží." },
             { kde: "hodina", t: "Opoziční strany sestaví stínovou vládu a připraví pozměňovací návrhy." },

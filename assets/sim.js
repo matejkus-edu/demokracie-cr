@@ -34,9 +34,13 @@
     if (auth.user) {
       const { data } = await auth.client.from("zaci").select("id, jmeno, trida, strana_id, role_ve_strane, login, ucitel, strany(nazev)").eq("id", auth.user.id).maybeSingle();
       auth.profil = data || null;
-      if (auth.profil && !auth.profil.ucitel) {
-        const t = await auth.client.from("tridy").select("id, kalk_uzaverka, kalk_otevreno");
+      auth.odvolil = false;
+      if (auth.profil) {
+        const q = [auth.client.from("tridy").select("id, kalk_uzaverka, kalk_otevreno, volby_od, volby_do")];
+        if (!auth.profil.ucitel) q.push(auth.client.from("odvolil").select("zak_id").eq("zak_id", auth.profil.id));
+        const [t, o] = await Promise.all(q);
         auth.tridy = t.data || [];
+        auth.odvolil = !!(o && o.data && o.data.length);
       }
     }
     const zmena = !auth.ready || predtim !== (auth.user ? auth.user.id : null);
@@ -66,7 +70,41 @@
     return !!(ja && ja.kalk_otevreno && p.strana_id) || zavrena(par);
   };
   auth.obnovHlavicku = () => hlavicka();
-  auth.nastavTridy = (rows) => { if (auth.profil && !auth.profil.ucitel) { auth.tridy = rows; hlavicka(); } };
+  // stránky si načítají jen některé sloupce tříd: sloučit podle id, ať se nic neztratí
+  auth.nastavTridy = (rows) => {
+    if (!auth.profil) return;
+    (rows || []).forEach((r) => { const x = auth.tridy.find((t) => t.id === r.id); if (x) Object.assign(x, r); else auth.tridy.push(Object.assign({}, r)); });
+    hlavicka();
+  };
+  auth.nastavOdvolil = (b) => { auth.odvolil = !!b; volbyPruh(); };
+
+  /* Pruh pod hlavičkou: „Volby jsou otevřené“ (žák, který ještě nehlasoval)
+     a „Výsledky voleb jsou zveřejněné“ (dva dny po uzavření). */
+  let pruhTimer = null;
+  function volbyPruh() {
+    const el = document.getElementById("volby-pruh");
+    if (!el) return;
+    clearTimeout(pruhTimer);
+    const p = auth.profil, now = new Date(), cur = A().currentPage();
+    let html = "", dalsi = null;
+    const hranice = (x) => { if (x && x > now && (!dalsi || x < dalsi)) dalsi = x; };
+    if (p) {
+      auth.tridy.forEach((t) => { hranice(t.volby_od && new Date(t.volby_od)); hranice(t.volby_do && new Date(t.volby_do)); });
+      const ja = !p.ucitel && p.trida ? auth.tridy.find((t) => t.id === p.trida) : null;
+      const od = ja && ja.volby_od && new Date(ja.volby_od), doo = ja && ja.volby_do && new Date(ja.volby_do);
+      const cas = (x) => `${DNY[x.getDay()]} ${x.getDate()}. ${x.getMonth() + 1}. ve ${x.getHours()}:${String(x.getMinutes()).padStart(2, "0")}`;
+      const zverejnene = auth.tridy.some((t) => t.volby_do && now >= new Date(t.volby_do) && now - new Date(t.volby_do) < 2 * 864e5);
+      if (od && doo && now >= od && now < doo && !auth.odvolil) {
+        if (cur !== "hlasovani") html = `<span><b>Volby jsou otevřené</b> do ${cas(doo)}. Ještě jsi nehlasoval(a).</span><a href="#hlasovani">Hlasovat</a>`;
+      } else if (zverejnene && cur !== "vysledky") {
+        html = '<span><b>Výsledky voleb jsou zveřejněné.</b> Kolik hlasů a mandátů získaly strany?</span><a href="#vysledky">Výsledky voleb</a>';
+      }
+    }
+    el.innerHTML = html;
+    el.hidden = !html;
+    if (dalsi && dalsi - now < 864e5) pruhTimer = setTimeout(volbyPruh, dalsi - now + 1500);
+  }
+  window.addEventListener("hashchange", () => setTimeout(volbyPruh, 0));
 
   function hlavicka() {
     const kt = document.querySelector('.tabs a[data-page="kalkulacka"]');
@@ -94,6 +132,7 @@
     }
     const cur = A().currentPage();
     a.setAttribute("aria-current", a.dataset.page === cur ? "page" : "false");
+    volbyPruh();
   }
 
   function normalizujKod(raw) {
@@ -394,6 +433,7 @@
         <a href="#ukoly">Rozdělení úkolů</a>
         <a href="#deniky">Odevzdané deníky</a>
         <a href="#deniky-otazky">Otázky a termíny</a>
+        <a href="#hlasovani">Volby</a>
         <button type="button" class="subnav-out" data-odhlasit>Odhlásit se</button>
       </nav>
       <div class="toolbar">
