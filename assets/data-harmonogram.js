@@ -80,9 +80,9 @@ window.HARMONOGRAM = {
           ukoly: [
             { kde: "hodina", t: "Příprava na povolební vyjednávání: předem si zvolíte, kdo bude zastávat jakou funkci, pokud budete ve vládě (premiér, ministři) a pokud budete v opozici (lídr opozice, stínoví ministři), a kdo bude předsedou klubu, řečníkem a senátorem. Pak projdete programy ostatních stran ze své třídy a sepíšete, s čím se zásadně neshodnete, s čím se víceméně shodnete a s kým byste do koalice jít mohli a s kým ne.", odkaz: ["#strany", "Strany"] },
             { kde: "hodina", t: "Deník, zápis 2.", denik: 2, vahaZak: 15 },
-            { kde: "doma", t: "Každý individuálně projde profily stran z paralelní třídy.", od: "2026-12-06T23:59", termin: "2026-12-12T14:00", kratce: "Projít profily stran", odkaz: ["#strany", "Strany"] },
-            { kde: "doma", t: "Každý individuálně vyplní volební kalkulačku jako volič.", od: "2026-12-06T23:59", termin: "2026-12-12T14:00", kratce: "Kalkulačka jako volič", odkaz: ["#kalkulacka-volic", "Kalkulačka"] },
-            { kde: "doma", t: "Každý individuálně odvolí: dá hlas jedné straně z paralelní třídy a na lístku uvede, se kterou stranou mu v kalkulačce vyšla největší shoda.", od: "2026-12-11T14:00", termin: "2026-12-12T14:00", kratce: "Volby", volby: true, odkaz: ["#hlasovani", "Hlasovat"] }
+            { kde: "doma", t: "Každý individuálně projde profily stran z paralelní třídy.", od: "2026-12-06T23:59", termin: "2026-12-13T23:59", kratce: "Projít profily stran", odkaz: ["#strany", "Strany"] },
+            { kde: "doma", t: "Každý individuálně vyplní volební kalkulačku jako volič.", od: "2026-12-06T23:59", termin: "2026-12-13T23:59", kratce: "Kalkulačka jako volič", odkaz: ["#kalkulacka-volic", "Kalkulačka"] },
+            { kde: "doma", t: "Každý individuálně odvolí: dá hlas jedné straně z paralelní třídy a na lístku uvede, se kterou stranou mu v kalkulačce vyšla největší shoda.", od: "2026-12-11T14:00", termin: "2026-12-13T23:59", kratce: "Volby", volby: true, odkaz: ["#hlasovani", "Hlasovat"] }
           ]
         }
       ]
@@ -95,34 +95,38 @@ window.HARMONOGRAM = {
         {
           k: "E3", t: "Sestavení vlády a opozice",
           ukoly: [
-            { kde: "doma", t: "Po zveřejnění výsledků voleb strany projdou výsledky (hlasy i přepočet na mandáty) a mohou začít neformálně vyjednávat o koalici.", od: "2026-12-12T14:00", volitelne: true, odkaz: ["#vysledky", "Výsledky voleb"] },
-            { kde: "hodina", t: "Strany potvrdí funkce, které si rozdělily v přípravě na povolební vyjednávání." },
-            { kde: "hodina", t: "Koaliční strany podepíší koaliční smlouvu (aspoň 101 mandátů, premiér nebo premiérka, ministerstva) a zvolí společné programové priority a vlajkový zákon, který vláda předloží." },
-            { kde: "hodina", t: "Opoziční strany sestaví stínovou vládu a připraví pozměňovací návrhy." },
-            { kde: "hodina", t: "Sněmovna hlasuje o důvěře vládě." }
+            { kde: "doma", t: "Po zveřejnění výsledků voleb strany projdou výsledky (hlasy i přepočet na mandáty) a mohou začít neformálně vyjednávat o koalici.", od: "2026-12-13T23:59", volitelne: true, odkaz: ["#vysledky", "Výsledky voleb"] },
+            { kde: "hodina", t: "Výsledky voleb: jak se rozhodovali voliči a kolik mandátů získaly strany. Kdo dá dohromady aspoň 101 mandátů?" },
+            { kde: "hodina", t: "Vyjednávání o koalici: každá strana si nejdřív ujasní své požadavky, pak strany vyjednávají." },
+            { kde: "hodina", t: "Koaliční strany sepíší a podepíší koaliční smlouvu (aspoň 101 mandátů, složení vlády, pravidla koalice) a programové prohlášení vlády včetně vlajkového zákona, který vláda předloží." },
+            { kde: "hodina", t: "Opoziční strany určí předsedu nebo předsedkyni poslaneckého klubu, sestaví stínovou vládu a sepíší, s čím ve vládním programu nesouhlasí a jakou alternativu nabízejí." },
+            { kde: "hodina", t: "Hlasování o důvěře: premiér nebo premiérka představí ministry a programové prohlášení a požádá o důvěru, zástupci opozice se mohou vymezit. Sněmovna hlasuje podle mandátů." }
           ]
         },
         {
-          k: "E4", t: "Legislativní proces (Sněmovna)",
+          k: "E4", t: "Legislativní proces (1. čtení)",
           ukoly: [
-            { kde: "hodina", t: "Vláda předloží vlajkový zákon Sněmovně, 1. čtení." },
-            { kde: "hodina", t: "2. čtení: opoziční strana podá aspoň jeden pozměňovací návrh, nebo vystoupí v rozpravě. 3. čtení: Sněmovna hlasuje o celém zákonu." },
-            { kde: "hodina", t: "Deník, zápis 3.", denik: 3, vahaZak: 15 }
+            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje. Zákon pak přes Vánoce projednává výbor." },
+            { kde: "hodina", t: "Strany sepíší pozměňovací návrhy k vlajkovému zákonu vlády (nejvýš jeden za stranu). Předloží je ve 2. čtení v lednu." },
+            { kde: "hodina", t: "Deník, zápis 3 (poslední zápis).", denik: 3, vahaZak: 15 }
           ]
         }
       ]
     },
     {
-      t: "Dokončení simulace a shrnutí systému ČR (4.8)",
+      t: "Dokončení legislativního procesu (4.8)",
       hodiny: { L1C: ["2027-01-04"], L1B: ["2027-01-05"] },
       teorie: ["#zakon", "Cesta zákona"],
-      pozn: "Přes Vánoce leží zákon v Senátu. I ve skutečnosti má Senát na projednání zákona 30 dní.",
+      pozn: "Přes Vánoce projednává vlajkový zákon výbor Sněmovny.",
       epizody: [
         {
-          k: "E4", t: "Legislativní proces (Senát a prezident)",
+          k: "E4", t: "Legislativní proces (2. a 3. čtení, Senát a prezident)",
           ukoly: [
-            { kde: "hodina", t: "Senát: senátor nebo senátorka každé strany hlasuje váženým hlasem. Prezident zákon podepíše, nebo vetuje; veto může Sněmovna přehlasovat 101 hlasy." },
-            { kde: "hodina", t: "Deník, zápis 4 (závěrečná reflexe).", denik: 4, vahaZak: 15 }
+            { kde: "hodina", t: "2. čtení: předkladatelé přednesou a zdůvodní pozměňovací návrhy." },
+            { kde: "hodina", t: "3. čtení: Sněmovna hlasuje nejdřív o pozměňovacích návrzích, pak o zákonu jako celku." },
+            { kde: "hodina", t: "Senát: senátor nebo senátorka každé strany hlasuje váženým hlasem. Senát zákon schválí, zamítne, nebo vrátí Sněmovně s pozměňovacími návrhy." },
+            { kde: "hodina", t: "Prezident zákon podepíše, nebo vetuje. Zamítnutí Senátem i veto může Sněmovna přehlasovat 101 hlasy." },
+            { kde: "hodina", t: "Závěrečné ohlédnutí za simulací (společně ve třídě, bez deníkového zápisu)." }
           ]
         }
       ]
