@@ -18,6 +18,8 @@ Simulační část používá Supabase (projekt `demokracie-cr`, region EU). Př
 
 **Volby** (`assets/hlasovani.js`): lístek `#hlasovani`, výsledky `#vysledky`. Okno voleb nastavuje učitel pro voliče každé třídy (`tridy.volby_od`, `tridy.volby_do`). Hlas se odevzdává funkcí `odvolit()` a ukládá do tabulky `hlasy` bez vazby na voliče a bez času; tabulka `odvolil` eviduje jen, kdo už hlasoval. Výsledky vrací funkce `vysledky_voleb()` jen jako součty a až po uzavření voleb. Mandáty se počítají v prohlížeči (d'Hondt, 200 křesel, hranice 5 %, při shodě podílů rozhoduje vyšší počet hlasů, pak los).
 
+**Stav republiky** (`assets/republika.js`, `#republika`, `#republika-L1B`): Sněmovna rozdělená na koalici a opozici, vláda (premiér, ministři), programové prohlášení, vlajkový zákon vlády a kde je na cestě zákona, hlasování o důvěře, opozice se stínovou vládou, Senát (koalice 36, opozice 45, uvnitř poměrně podle mandátů, ručně upravitelné) a funkce v klubech. Zapisuje učitel (tlačítko Upravit), data jsou v tabulce `republika` (`data` jsonb, `verejne`); žáci vidí přehled po zveřejnění, mandáty vždy.
+
 ## Úpravy obsahu
 
 Obsah je oddělený od kódu, texty se upravují v datových souborech:

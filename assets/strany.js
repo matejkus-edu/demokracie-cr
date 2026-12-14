@@ -247,7 +247,7 @@
     const moje = !ja.ucitel && ja.trida ? tr.find((t) => t.id === ja.trida) : null;
     if (moje && moje.volby_od && moje.volby_do && now >= new Date(moje.volby_od) && now < new Date(moje.volby_do)) b.push(`<a class="btn" href="#hlasovani">${S().odvolil ? "Hlasování" : "Hlasovat"}</a>`);
     if (ja.ucitel) b.push('<a class="btn ghost" href="#hlasovani">Správa voleb</a>');
-    if (tr.some((t) => t.volby_do && now >= new Date(t.volby_do))) b.push('<a class="btn ghost" href="#vysledky">Výsledky voleb</a>');
+    if (tr.some((t) => t.volby_do && now >= new Date(t.volby_do))) b.push('<a class="btn ghost" href="#vysledky">Výsledky voleb</a>', '<a class="btn ghost" href="#republika">Stav republiky</a>');
     return b.length ? `<p class="kalk-link btnrow">${b.join("")}</p>` : "";
   }
 

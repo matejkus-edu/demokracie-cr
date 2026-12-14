@@ -98,7 +98,7 @@ window.HARMONOGRAM = {
             { kde: "doma", t: "Po zveřejnění výsledků voleb strany projdou výsledky (hlasy i přepočet na mandáty) a mohou začít neformálně vyjednávat o koalici.", od: "2026-12-13T23:59", volitelne: true, odkaz: ["#vysledky", "Výsledky voleb"] },
             { kde: "hodina", t: "Výsledky voleb: jak se rozhodovali voliči a kolik mandátů získaly strany. Kdo dá dohromady aspoň 101 mandátů?" },
             { kde: "hodina", t: "Vyjednávání o koalici: každá strana si nejdřív ujasní své požadavky, pak strany vyjednávají." },
-            { kde: "hodina", t: "Koaliční strany sepíší a podepíší koaliční smlouvu (aspoň 101 mandátů, složení vlády, pravidla koalice) a programové prohlášení vlády včetně vlajkového zákona, který vláda předloží." },
+            { kde: "hodina", t: "Koaliční strany sepíší a podepíší koaliční smlouvu (aspoň 101 mandátů, složení vlády, pravidla koalice) a programové prohlášení vlády včetně vlajkového zákona, který vláda předloží.", odkaz: ["#republika", "Stav republiky"] },
             { kde: "hodina", t: "Opoziční strany určí předsedu nebo předsedkyni poslaneckého klubu, sestaví stínovou vládu a sepíší, s čím ve vládním programu nesouhlasí a jakou alternativu nabízejí." },
             { kde: "hodina", t: "Hlasování o důvěře: premiér nebo premiérka představí ministry a programové prohlášení a požádá o důvěru, zástupci opozice se mohou vymezit. Sněmovna hlasuje podle mandátů." }
           ]
@@ -106,7 +106,7 @@ window.HARMONOGRAM = {
         {
           k: "E4", t: "Legislativní proces (1. čtení)",
           ukoly: [
-            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje. Zákon pak přes Vánoce projednává výbor." },
+            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje. Zákon pak přes Vánoce projednává výbor.", odkaz: ["#republika", "Stav republiky"] },
             { kde: "hodina", t: "Strany sepíší pozměňovací návrhy k vlajkovému zákonu vlády (nejvýš jeden za stranu). Předloží je ve 2. čtení v lednu." },
             { kde: "hodina", t: "Deník, zápis 3 (poslední zápis).", denik: 3, vahaZak: 15 }
           ]

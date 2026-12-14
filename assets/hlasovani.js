@@ -268,8 +268,10 @@
     return { total, res, losu };
   }
 
-  function puloblouk(R) {
-    const N = MANDATU, rows = Math.max(2, Math.ceil(Math.sqrt(N / 3.2))), r0 = 0.38;
+  /* půlkruh sněmovny: poradi = strany v pořadí zleva [{barva, nazev, mandaty}], zbytek křesel prázdný (los) */
+  function puloblouk(poradi, N, vetsina, popisek) {
+    N = N || MANDATU; vetsina = vetsina || VETSINA;
+    const rows = Math.max(2, Math.ceil(Math.sqrt(N / 3.2))), r0 = 0.38;
     const radii = []; for (let i = 0; i < rows; i++) radii.push(r0 + (1 - r0) * (i / (rows - 1)));
     const sumR = radii.reduce((a, b) => a + b, 0);
     const counts = radii.map((r) => Math.round((N * r) / sumR));
@@ -280,14 +282,13 @@
     const spacing = Math.min(...radii.map((r, i) => (Math.PI * r) / Math.max(1, counts[i] - 1)), (1 - r0) / (rows - 1));
     const dot = Math.min(0.06, spacing * 0.42);
     let idx = 0, kruhy = "";
-    const poradi = R.res.filter((r) => r.mandaty > 0).sort((a, b) => b.mandaty - a.mandaty || b.hlasu - a.hlasu);
-    poradi.forEach((p) => { for (let s = 0; s < p.mandaty; s++) { const m = mista[idx++]; if (m) kruhy += `<circle cx="${m.x.toFixed(4)}" cy="${(-m.y).toFixed(4)}" r="${dot.toFixed(4)}" fill="${esc(p.barva)}"><title>${esc(p.nazev)}: ${p.mandaty}</title></circle>`; } });
+    poradi.forEach((p) => { for (let s = 0; s < p.mandaty; s++) { const m = mista[idx++]; if (m) kruhy += `<circle cx="${m.x.toFixed(4)}" cy="${(-m.y).toFixed(4)}" r="${dot.toFixed(4)}" fill="${esc(p.barva)}"${p.slabe ? ' opacity=".45"' : ""}><title>${esc(p.nazev)}: ${p.mandaty}</title></circle>`; } });
     for (; idx < mista.length; idx++) { const m = mista[idx]; kruhy += `<circle cx="${m.x.toFixed(4)}" cy="${(-m.y).toFixed(4)}" r="${(dot * 0.8).toFixed(4)}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="${(dot * 0.3).toFixed(4)}"><title>Mandát, o kterém rozhodne los</title></circle>`; }
-    return `<svg class="hemi vr-hemi" viewBox="-1.08 -1.12 2.16 1.18" role="img" aria-label="Rozdělení 200 mandátů ve Sněmovně">
+    return `<svg class="hemi vr-hemi" viewBox="-1.08 -1.12 2.16 1.18" role="img" aria-label="${esc(popisek || `Rozdělení ${N} mandátů`)}">
       <line x1="0" y1="-${(r0 - 0.06).toFixed(2)}" x2="0" y2="-1.07" stroke="currentColor" stroke-width="0.008" stroke-dasharray="0.025 0.02" opacity=".55"/>
       <g>${kruhy}</g>
       <text x="0" y="-0.13" text-anchor="middle" font-size="0.15" font-family="Merriweather, serif" font-weight="900" fill="currentColor">${N}</text>
-      <text x="0" y="-0.02" text-anchor="middle" font-size="0.06" font-family="Merriweather Sans, sans-serif" fill="currentColor" opacity=".7">většina ${VETSINA}</text></svg>`;
+      <text x="0" y="-0.02" text-anchor="middle" font-size="0.06" font-family="Merriweather Sans, sans-serif" fill="currentColor" opacity=".7">většina ${vetsina}</text></svg>`;
   }
 
   let repU = null;
@@ -338,7 +339,7 @@
           <p class="vr-skala"><span>0 %</span><span>${skala} %</span></p>
         </section>
         <section class="vr-box"><h2>Mandáty</h2>
-          ${puloblouk(R)}
+          ${puloblouk(R.res.filter((r) => r.mandaty > 0).sort((a, b) => b.mandaty - a.mandaty || b.hlasu - a.hlasu), MANDATU, VETSINA, "Rozdělení 200 mandátů ve Sněmovně")}
           <ul class="vr-leg">${R.res.filter((r) => r.mandaty > 0 || r.los).sort((a, b) => b.mandaty - a.mandaty).map((r) => `<li style="--pc:${esc(r.barva)}"><i></i>${esc(r.nazev)} <b>${r.mandaty}${r.los ? " + los" : ""}</b></li>`).join("")}</ul>
           <p class="hemi-cap">${vetsinova ? `<b>${esc(vetsinova.nazev)}</b> má ${vetsinova.mandaty} mandátů, tedy většinu sama.` : `Žádná strana nemá sama většinu ${VETSINA} mandátů. Vládu musí sestavit koalice.`}</p>
           ${R.losu ? `<p class="qnote">O ${R.losu.mandatu === 1 ? "posledním mandátu" : `posledních ${R.losu.mandatu} mandátech`} rozhoduje los mezi stranami ${R.losu.strany.map((r) => esc(r.nazev)).join(", ")}: mají stejný podíl i stejný počet hlasů. Los provede učitel v hodině.</p>` : ""}
@@ -347,6 +348,7 @@
       <table class="vr-tab"><thead><tr><th>Strana</th><th class="num">Hlasy</th><th class="num">%</th><th class="num">Mandáty</th></tr></thead>
         <tbody>${serazene.map((r) => `<tr class="${r.nad ? "" : "pod"}"><td><i class="vr-sw" style="background:${esc(r.barva)}"></i>${esc(r.nazev)}${r.nad ? "" : ' <span class="muted">pod hranicí</span>'}</td><td class="num">${r.hlasu}</td><td class="num">${pct(r.pct)}</td><td class="num"><b>${r.mandaty}${r.los ? " + los" : ""}</b></td></tr>`).join("")}</tbody>
         <tfoot><tr><td>Celkem</td><td class="num">${R.total}</td><td class="num">100,0</td><td class="num">${MANDATU}</td></tr></tfoot></table>
+      <p class="btnrow vr-dal"><a class="btn" href="#republika-${rep}">Stav republiky ${rep}: vláda a opozice</a></p>
       <p class="hint vr-jak">Mandáty se rozdělily d'Hondtovou metodou: hlasy každé strany nad hranicí se postupně dělí čísly 1, 2, 3… a ${MANDATU} mandátů dostanou nejvyšší podíly. Přepočet si můžeš ověřit v <a class="inl" href="#volby">kalkulačce mandátů na stránce Volby</a>.</p>
       ${jeUcitel() && V.kalk ? kalkMatice(strany, V.kalk) : ""}`;
     }
@@ -379,6 +381,9 @@
       <div class="qtable"><table><thead><tr><th>Kalkulačka \\ volba</th>${sl.map((id) => `<th class="num">${esc(nazev(id))}</th>`).join("")}</tr></thead>
       <tbody>${radky.map((k) => `<tr><td>${k ? esc(nazev(k)) : '<span class="muted">nevyplnil(a)</span>'}</td>${sl.map((id) => { const x = n(id, k); return `<td class="num${k === id && x ? " won" : ""}">${x || '<span class="muted">0</span>'}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div></section>`;
   }
+
+  /* sdílené pro stránku Stav republiky */
+  window.VOLBY = { rozdel, barvy, puloblouk, logo, okno: (t) => okno(t), paralelni, MANDATU, VETSINA };
 
   /* ================= REGISTRACE ================= */
   window.EXTRA_PAGES = Object.assign(window.EXTRA_PAGES || {}, {
