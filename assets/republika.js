@@ -118,12 +118,12 @@
     const osoba = (zid, role, bezStrany) => zid ? `<span class="rp-os"><b>${esc(jmeno(zid))}</b>${role ? ` <span class="muted">${esc(role)}</span>` : ""}${bezStrany ? "" : " " + tag(stranaZaka(zid))}</span>` : `<span class="muted">${role ? esc(role) + ": " : ""}nezapsáno</span>`;
 
     // Sněmovna
-    const poradi = maVladu ? kPol.filter((x) => x.mandaty > 0).concat(oPol.filter((x) => x.mandaty > 0).map((x) => Object.assign({}, x, { slabe: true })))
+    const poradi = maVladu ? kPol.filter((x) => x.mandaty > 0).concat(oPol.filter((x) => x.mandaty > 0))
       : sn.polozky.filter((x) => x.mandaty > 0).sort((a, b) => b.mandaty - a.mandaty);
     const snemHtml = !sn.uzavreno ? `<p class="muted">Výsledky voleb ještě nejsou zveřejněné.</p>` : `
       ${V().puloblouk(poradi, V().MANDATU, V().VETSINA, "Rozdělení mandátů ve Sněmovně")}
       ${maVladu ? `<p class="hemi-cap"><b>Koalice ${kMand} mandátů</b> (${kPol.map((x) => esc(x.nazev)).join(" + ")}), opozice ${V().MANDATU - kMand}. ${kMand >= V().VETSINA ? "Koalice má ve Sněmovně většinu." : "Koalice nemá většinu 101 mandátů: menšinová vláda."}</p>
-        <p class="rp-leg"><span><i class="rp-dot"></i>koalice (plné)</span><span><i class="rp-dot slabe"></i>opozice (světlejší)</span></p>`
+        <div class="rp-skup">${[["Koalice", kPol, kMand], ["Opozice", oPol, V().MANDATU - kMand]].map(([n, arr, m]) => `<p><b>${n} ${m}</b>${arr.map((x) => `<span><i style="background:${esc(x.barva)}"></i>${esc(x.nazev)} ${x.mandaty}</span>`).join("")}</p>`).join("")}</div>`
         : `<p class="hemi-cap">Koalice zatím není zapsaná.</p>`}`;
 
     // Vláda
@@ -191,7 +191,8 @@
     const senSum = senPol.reduce((a, y) => a + y.n, 0);
     const senHtml = `
       <section class="vr-box rp-senat"><h2>Senát</h2>
-        ${senPol.length ? `<div class="rp-sbar" role="img" aria-label="Složení Senátu">${senPol.map((y) => `<span style="flex:${y.n};--pc:${esc(y.x.barva)}" class="${koalice.includes(y.x.id) ? "" : "slabe"}" title="${esc(y.x.nazev)}: ${y.n}">${y.n}</span>`).join("")}<i style="left:${(SENAT_VETSINA - 0.5) / SENAT * 100}%"></i></div>
+        ${senPol.length ? `<div class="rp-sbar" role="img" aria-label="Složení Senátu">${senPol.map((y, i) => `<span style="flex:${y.n};--pc:${esc(y.x.barva)}"${koalice.includes(y.x.id) && senPol[i + 1] && !koalice.includes(senPol[i + 1].x.id) ? ' class="hranice"' : ""} title="${esc(y.x.nazev)}: ${y.n}">${y.n}</span>`).join("")}<i style="left:${(SENAT_VETSINA - 0.5) / SENAT * 100}%"></i></div>
+          <div class="rp-skup">${[["Koalice", senPol.filter((y) => koalice.includes(y.x.id)), senK], ["Opozice", senPol.filter((y) => !koalice.includes(y.x.id)), senSum - senK]].map(([n, arr, m]) => `<p><b>${n} ${m}</b>${arr.map((y) => `<span><i style="background:${esc(y.x.barva)}"></i>${esc(y.x.nazev)} ${y.n}</span>`).join("")}</p>`).join("")}</div>
           <p class="hemi-cap"><b>Koalice ${senK} z ${senSum} senátorů</b>, opozice ${senSum - senK}. Většina je ${SENAT_VETSINA}. ${senK >= SENAT_VETSINA ? "Koalice ovládá i Senát." : "V Senátu má většinu opozice: zákon tam může zamítnout, Sněmovna ho pak přehlasuje 101 hlasy."}</p>
           ${d.senat ? "" : `<p class="hint">Rozdělení podle pravidla: koalice ${SENAT_KOALICE} křesel, opozice ${SENAT_OPOZICE}, uvnitř poměrně podle mandátů ve Sněmovně.</p>`}` : '<p class="muted">Složení Senátu se oznámí po podpisu koaliční smlouvy.</p>'}
       </section>`;
