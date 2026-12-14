@@ -88,9 +88,9 @@ window.HARMONOGRAM = {
       ]
     },
     {
-      t: "Vláda a legislativní proces (4.7)",
+      t: "Vznik vlády, vládní koalice vs. opozice (4.7)",
       hodiny: { L1C: ["2026-12-14"], L1B: ["2026-12-15"] },
-      teorie: ["#zakon", "Cesta zákona"],
+      teorie: ["#vlada", "Vláda"],
       epizody: [
         {
           k: "E3", t: "Sestavení vlády a opozice",
@@ -100,27 +100,29 @@ window.HARMONOGRAM = {
             { kde: "hodina", t: "Vyjednávání o koalici: každá strana si nejdřív ujasní své požadavky, pak strany vyjednávají." },
             { kde: "hodina", t: "Koaliční strany sepíší a podepíší koaliční smlouvu (aspoň 101 mandátů, složení vlády, pravidla koalice) a programové prohlášení vlády včetně vlajkového zákona, který vláda předloží.", odkaz: ["#republika", "Stav republiky"] },
             { kde: "hodina", t: "Opoziční strany určí předsedu nebo předsedkyni poslaneckého klubu, sestaví stínovou vládu a sepíší, s čím ve vládním programu nesouhlasí a jakou alternativu nabízejí." },
-            { kde: "hodina", t: "Hlasování o důvěře: premiér nebo premiérka představí ministry a programové prohlášení a požádá o důvěru, zástupci opozice se mohou vymezit. Sněmovna hlasuje podle mandátů." }
-          ]
-        },
-        {
-          k: "E4", t: "Legislativní proces (1. čtení)",
-          ukoly: [
-            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje. Zákon pak přes Vánoce projednává výbor.", odkaz: ["#republika", "Stav republiky"] },
-            { kde: "hodina", t: "Strany sepíší pozměňovací návrhy k vlajkovému zákonu vlády (nejvýš jeden za stranu). Předloží je ve 2. čtení v lednu." },
+            { kde: "hodina", t: "Hlasování o důvěře: premiér nebo premiérka představí ministry a programové prohlášení a požádá o důvěru, zástupci opozice se mohou vymezit. Sněmovna hlasuje podle mandátů." },
             { kde: "hodina", t: "Deník, zápis 3 (poslední zápis).", denik: 3, vahaZak: 15 }
           ]
         }
       ]
     },
     {
-      t: "Dokončení legislativního procesu (4.8)",
-      hodiny: { L1C: ["2027-01-04"], L1B: ["2027-01-05"] },
+      t: "Legislativní proces (4.8)",
+      hodiny: { L1C: ["2026-12-14", "2027-01-04"], L1B: ["2026-12-15", "2027-01-05"] },
       teorie: ["#zakon", "Cesta zákona"],
-      pozn: "Přes Vánoce projednává vlajkový zákon výbor Sněmovny.",
+      pozn: "Začíná už v hodině 4.7 prvním čtením vlajkového zákona vlády. Přes Vánoce zákon projednává výbor Sněmovny.",
       epizody: [
         {
+          k: "E4", t: "Legislativní proces (1. čtení)",
+          hodiny: { L1C: ["2026-12-14"], L1B: ["2026-12-15"] },
+          ukoly: [
+            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje. Zákon pak přes Vánoce projednává výbor.", odkaz: ["#republika", "Stav republiky"] },
+            { kde: "hodina", t: "Strany sepíší pozměňovací návrhy k vlajkovému zákonu vlády (nejvýš jeden za stranu). Předloží je ve 2. čtení v lednu." }
+          ]
+        },
+        {
           k: "E4", t: "Legislativní proces (2. a 3. čtení, Senát a prezident)",
+          hodiny: { L1C: ["2027-01-04"], L1B: ["2027-01-05"] },
           ukoly: [
             { kde: "hodina", t: "2. čtení: předkladatelé přednesou a zdůvodní pozměňovací návrhy." },
             { kde: "hodina", t: "3. čtení: Sněmovna hlasuje nejdřív o pozměňovacích návrzích, pak o zákonu jako celku." },
