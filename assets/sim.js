@@ -78,8 +78,7 @@
   };
   auth.nastavOdvolil = (b) => { auth.odvolil = !!b; volbyPruh(); };
 
-  /* Pruh pod hlavičkou: „Volby jsou otevřené“ (žák, který ještě nehlasoval)
-     a „Výsledky voleb jsou zveřejněné“ (dva dny po uzavření). */
+  /* Pruh pod hlavičkou: „Volby jsou otevřené“ (žák, který ještě nehlasoval). */
   let pruhTimer = null;
   function volbyPruh() {
     const el = document.getElementById("volby-pruh");
@@ -93,11 +92,8 @@
       const ja = !p.ucitel && p.trida ? auth.tridy.find((t) => t.id === p.trida) : null;
       const od = ja && ja.volby_od && new Date(ja.volby_od), doo = ja && ja.volby_do && new Date(ja.volby_do);
       const cas = (x) => `${DNY[x.getDay()]} ${x.getDate()}. ${x.getMonth() + 1}. ve ${x.getHours()}:${String(x.getMinutes()).padStart(2, "0")}`;
-      const zverejnene = auth.tridy.some((t) => t.volby_do && now >= new Date(t.volby_do) && now - new Date(t.volby_do) < 2 * 864e5);
       if (od && doo && now >= od && now < doo && !auth.odvolil) {
         if (cur !== "hlasovani") html = `<span><b>Volby jsou otevřené</b> do ${cas(doo)}. Ještě jsi nehlasoval(a).</span><a href="#hlasovani">Hlasovat</a>`;
-      } else if (zverejnene && cur !== "vysledky") {
-        html = '<span><b>Výsledky voleb jsou zveřejněné.</b> Kolik hlasů a mandátů získaly strany?</span><a href="#vysledky">Výsledky voleb</a>';
       }
     }
     el.innerHTML = html;

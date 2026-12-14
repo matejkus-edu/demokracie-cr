@@ -1254,3 +1254,51 @@ a.cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 @media (max-width: 880px) and (min-width: 621px) {
   .tabs a { padding: 7px 8px; }
 }
+/* složení vlády jako schéma */
+.gv-org { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0 18px; align-items: start; }
+.gv-vlada { grid-column: 1; border: 2px solid var(--exec); border-radius: 20px; padding: 16px 20px 20px; background: var(--exec-zone); display: flex; flex-direction: column; align-items: center; }
+.gv-ramec { align-self: stretch; margin: 0 0 14px; font-family: var(--sans); font-size: 14px; color: var(--ink); }
+.gv-ramec b { color: var(--exec); font-size: 15px; }
+.gv-ramec .ref { font-size: 12.5px; margin: 0; }
+.gv-uzel { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 14px 18px; box-shadow: var(--shadow); }
+.gv-uzel h3 { margin: 0 0 6px; font-size: 18px; }
+.gv-uzel p { margin: 0; font-size: 15px; line-height: 1.65; }
+.gv-uzel ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65; }
+.gv-pozice { font-family: var(--sans); font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--exec); margin: 0 0 2px !important; }
+.gv-pm-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 14px; align-items: center; width: 100%; max-width: 760px; position: relative; }
+.gv-pm { border: 2px solid var(--exec); }
+.gv-pm h3 { font-size: 21px; }
+.gv-uv { border-style: dashed; box-shadow: none; background: color-mix(in srgb, var(--surface) 70%, transparent); position: relative; }
+.gv-uv::before { content: ""; position: absolute; left: -15px; top: 50%; width: 14px; border-top: 2px dashed var(--exec); }
+.gv-car { width: 2px; height: 22px; background: var(--exec); }
+.gv-mp { width: 100%; max-width: 560px; text-align: center; }
+.gv-min { width: 100%; }
+.gv-resorty { list-style: none; padding: 0 !important; margin: 12px 0 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.gv-resorty li { font-family: var(--sans); font-size: 13.5px; line-height: 1.35; background: var(--exec-bg); color: var(--ink); border-radius: 9px; padding: 7px 10px; }
+.gv-resorty li::before { content: "ministr(yně) "; display: block; font-size: 11px; font-weight: 600; color: var(--exec); }
+.gv-resorty li.bez { background: transparent; border: 1.5px dashed var(--exec); }
+.gv-resorty li.bez::before { content: none; }
+.gv-resorty small { display: block; color: var(--muted); font-size: 11.5px; }
+.gv-sipka { grid-column: 1; display: flex; flex-direction: column; align-items: center; height: 46px; position: relative; }
+.gv-sipka::before { content: ""; width: 2px; flex: 1; background: var(--exec); }
+.gv-sipka::after { content: ""; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--exec); }
+.gv-sipka span { position: absolute; left: calc(50% + 10px); top: 12px; font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--exec); }
+.gv-sprava { grid-column: 1; border-top: 4px solid var(--exec); }
+.gv-urady { list-style: none; padding: 0 !important; margin: 10px 0 0 !important; display: grid; gap: 6px; }
+.gv-urady li { display: grid; grid-template-columns: 240px 20px minmax(0, 1fr); align-items: baseline; font-size: 14.5px; }
+.gv-z { font-family: var(--sans); font-weight: 600; font-size: 13.5px; }
+.gv-do { color: var(--exec); font-weight: 700; }
+.gv-kr { grid-column: 2; grid-row: 1; border: 1.5px dashed var(--line); box-shadow: none; background: transparent; margin-top: 56px; }
+.gv-kr .gv-pozice { color: var(--muted); }
+@media (max-width: 980px) {
+  .gv-org { grid-template-columns: minmax(0, 1fr); }
+  .gv-kr { grid-column: 1; grid-row: auto; margin-top: 18px; }
+}
+@media (max-width: 620px) {
+  .gv-vlada { padding: 12px; }
+  .gv-pm-row { grid-template-columns: minmax(0, 1fr); }
+  .gv-uv::before { left: 50%; top: -15px; width: 0; height: 14px; border-top: 0; border-left: 2px dashed var(--exec); }
+  .gv-urady li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 6px; border-bottom: 1px solid var(--hair); }
+  .gv-do { display: none; }
+  .gv-resorty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

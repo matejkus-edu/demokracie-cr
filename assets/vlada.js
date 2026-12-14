@@ -37,14 +37,66 @@
       ref: "čl. 73 odst. 2" }
   ];
 
-  const SLOZENI = [
-    { t: "Předseda vlády (premiér)", d: "Řídí činnost vlády a jedná jejím jménem. Navrhuje prezidentovi, koho jmenovat nebo odvolat ministrem. Spolupodepisuje některá rozhodnutí prezidenta (kontrasignace) a za ČR jedná v Evropské radě s ostatními šéfy vlád EU." },
-    { t: "Místopředsedové vlády", d: "Zastupují premiéra, když nemůže. V koaliční vládě jimi obvykle bývají lídři koaličních stran, většinou zároveň ministři." },
-    { t: "Ministři", d: "Každý řídí jedno ministerstvo, třeba financí, školství nebo zdravotnictví. Může existovat i ministr bez ministerstva (bez portfeje), který má na starosti určité téma. Za svou oblast se zodpovídají vládě a Sněmovně." },
-    { t: "Ministerstva a úřady", d: "Ministerstva jsou ústřední úřady státní správy: připravují zákony ve své oblasti a řídí podřízené úřady. Práci vlády jako celku zajišťuje Úřad vlády." },
-    { t: "Vláda rozhoduje jako sbor", d: "O důležitých věcech nerozhoduje jednotlivý ministr, ale celá vláda na schůzi. K přijetí usnesení je potřeba souhlas nadpoloviční většiny všech jejích členů.", ref: "čl. 76" },
-    { t: "Koaliční rada", d: "Není v Ústavě. Je to schůzka vedení koaličních stran, kde se řeší spory a domlouvají postupy dřív, než o nich hlasuje vláda nebo Sněmovna.", mimo: true }
+  const MINISTERSTVA = ["financí", "zahraničních věcí", "vnitra", "obrany", "spravedlnosti", "školství, mládeže a tělovýchovy",
+    "práce a sociálních věcí", "zdravotnictví", "průmyslu a obchodu", "dopravy", "místního rozvoje", "zemědělství", "životního prostředí", "kultury"];
+  const URADY = [
+    ["financí", "Finanční správa a Celní správa (vybírají daně a cla)"],
+    ["vnitra", "Policie ČR a hasiči"],
+    ["obrany", "Armáda ČR"],
+    ["práce a sociálních věcí", "Úřad práce ČR (dávky, pomoc s hledáním práce)"],
+    ["školství, mládeže a tělovýchovy", "Česká školní inspekce"]
   ];
+
+  /* složení vlády jako schéma: premiér nahoře, místopředsedové, ministři, pod tím státní správa */
+  function slozeni() {
+    return `
+      <div class="gv-org">
+        <div class="gv-vlada">
+          <p class="gv-ramec"><b>Vláda</b> rozhoduje jako sbor: o důležitých věcech hlasují všichni členové na schůzi vlády, k přijetí usnesení je potřeba souhlas nadpoloviční většiny všech členů <span class="ref">(Ústava čl. 76)</span>.</p>
+          <div class="gv-pm-row">
+            <div class="gv-uzel gv-pm">
+              <p class="gv-pozice">1 osoba</p>
+              <h3>Předseda vlády (premiér)</h3>
+              <ul>
+                <li>řídí činnost vlády a jedná jejím jménem,</li>
+                <li>navrhuje prezidentovi, koho jmenovat a odvolat ministrem,</li>
+                <li>spolupodepisuje některá rozhodnutí prezidenta (kontrasignace),</li>
+                <li>za ČR jedná v Evropské radě s ostatními šéfy vlád EU.</li>
+              </ul>
+            </div>
+            <div class="gv-uzel gv-uv">
+              <p class="gv-pozice">pomáhá vládě</p>
+              <h3>Úřad vlády</h3>
+              <p>Připravuje schůze vlády, hlídá termíny a zajišťuje práci premiéra a vlády jako celku.</p>
+            </div>
+          </div>
+          <div class="gv-car" aria-hidden="true"></div>
+          <div class="gv-uzel gv-mp">
+            <p class="gv-pozice">obvykle 2 až 4</p>
+            <h3>Místopředsedové vlády</h3>
+            <p>Zastupují premiéra, když nemůže. V koaliční vládě jimi obvykle bývají lídři koaličních stran, většinou zároveň ministři.</p>
+          </div>
+          <div class="gv-car" aria-hidden="true"></div>
+          <div class="gv-uzel gv-min">
+            <p class="gv-pozice">každý vede jedno ministerstvo</p>
+            <h3>Ministři</h3>
+            <p>Za svou oblast odpovídají vládě a Sněmovně, poslanci je mohou interpelovat. Ministerstev je v ČR kolem čtrnácti, například:</p>
+            <ul class="gv-resorty">${MINISTERSTVA.map((m) => `<li>${esc(m)}</li>`).join("")}<li class="bez">ministr bez portfeje <small>(bez ministerstva, má na starosti určité téma)</small></li></ul>
+          </div>
+        </div>
+        <div class="gv-sipka" aria-hidden="true"><span>řídí</span></div>
+        <div class="gv-uzel gv-sprava">
+          <h3>Ministerstva a státní správa</h3>
+          <p>Ministerstva jsou ústřední úřady státní správy. Připravují zákony ve své oblasti a řídí podřízené úřady, které stát zajišťují v praxi:</p>
+          <ul class="gv-urady">${URADY.map((u) => `<li><span class="gv-z">ministerstvo ${esc(u[0])}</span><span class="gv-do" aria-hidden="true">→</span><span>${esc(u[1])}</span></li>`).join("")}</ul>
+        </div>
+        <aside class="gv-uzel gv-kr">
+          <p class="gv-pozice">mimo Ústavu</p>
+          <h3>Koaliční rada</h3>
+          <p>Schůzka vedení koaličních stran. Řeší spory a domlouvá postupy dřív, než o nich hlasuje vláda nebo Sněmovna. Ústava ji nezná, je to politická zvyklost.</p>
+        </aside>
+      </div>`;
+  }
 
   const CINNOST = [
     { t: "Prosazuje svůj program", d: "Podle programového prohlášení připravuje návrhy zákonů. Většinu zákonů, které Sněmovna projednává, navrhuje vláda. Jak takový návrh projde, ukazuje [[zakon|cesta zákona]]." },
@@ -133,7 +185,7 @@
     <section class="section" id="v-slozeni"><div class="wrap">
       <h2>Z čeho se vláda skládá</h2>
       <p class="sub">Vládu tvoří předseda vlády, místopředsedové a ministři, obvykle 15 až 20 lidí.</p>
-      <div class="gv-grid">${SLOZENI.map((x) => `<div class="gv-item${x.mimo ? " mimo" : ""}"><h3>${esc(x.t)}</h3><p>${md(x.d)}</p>${x.ref ? `<p class="ref">Ústava ČR: ${esc(x.ref)}</p>` : ""}</div>`).join("")}</div>
+      ${slozeni()}
     </div></section>
 
     <section class="section" id="v-cinnost"><div class="wrap">
