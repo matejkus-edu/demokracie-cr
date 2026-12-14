@@ -1,5 +1,5 @@
 /* Stav republiky (#republika, #republika-L1B): Sněmovna po volbách, vláda a opozice,
-   programové prohlášení, vlajkový zákon vlády a kde je na cestě zákona, důvěra, Senát, funkce v klubech.
+   programové prohlášení, vlajkový zákon vlády a kde je na cestě zákona, důvěra a Senát.
    Zapisuje učitel z papírových materiálů E3 (tabulka republika: data jsonb, verejne). Žáci vidí
    přehled po zveřejnění, mandáty ze Sněmovny vždy (po uzavření voleb). */
 (function () {
@@ -184,7 +184,7 @@
           </article>`; }).join("")}</div>` : '<p class="muted">Opozice zatím není zapsaná.</p>'}
       </section>`;
 
-    // Senát a kluby
+    // Senát
     const sen = d.senat || senatAuto(sn, koalice);
     const senPol = sen ? kPol.concat(oPol).filter((x) => sen[x.id] > 0).map((x) => ({ x, n: sen[x.id] })) : [];
     const senK = senPol.filter((y) => koalice.includes(y.x.id)).reduce((a, y) => a + y.n, 0);
@@ -195,14 +195,6 @@
           <p class="hemi-cap"><b>Koalice ${senK} z ${senSum} senátorů</b>, opozice ${senSum - senK}. Většina je ${SENAT_VETSINA}. ${senK >= SENAT_VETSINA ? "Koalice ovládá i Senát." : "V Senátu má většinu opozice: zákon tam může zamítnout, Sněmovna ho pak přehlasuje 101 hlasy."}</p>
           ${d.senat ? "" : `<p class="hint">Rozdělení podle pravidla: koalice ${SENAT_KOALICE} křesel, opozice ${SENAT_OPOZICE}, uvnitř poměrně podle mandátů ve Sněmovně.</p>`}` : '<p class="muted">Složení Senátu se oznámí po podpisu koaliční smlouvy.</p>'}
       </section>`;
-    const fu = d.funkce || {};
-    const klubyHtml = `
-      <section class="rp-kluby"><h2>Poslanecké kluby a funkce</h2>
-        <div class="qwrap"><table class="vr-tab rp-tab"><thead><tr><th>Strana</th><th class="num">Poslanci</th><th class="num">Senátoři</th><th>Předseda(kyně) klubu</th><th>Řečník(ice)</th><th>Senátor(ka)</th></tr></thead>
-        <tbody>${kPol.concat(oPol).map((x) => { const f = fu[x.id] || {}; return `<tr><td>${tag(x.id)}${koalice.includes(x.id) ? ' <span class="muted">koalice</span>' : ""}</td><td class="num">${x.mandaty}</td><td class="num">${sen && sen[x.id] ? sen[x.id] : 0}</td>
-          <td>${esc(jmeno(f.klub)) || '<span class="muted">–</span>'}</td><td>${esc(jmeno(f.recnik)) || '<span class="muted">–</span>'}</td><td>${esc(jmeno(f.senator)) || '<span class="muted">–</span>'}</td></tr>`; }).join("")}</tbody></table></div>
-      </section>`;
-
     A().main.innerHTML = `
     <div class="wrap rp">
       <div class="page-head"><div>
@@ -220,7 +212,7 @@
         <section class="vr-box"><h2>Sněmovna</h2>${snemHtml}</section>
         ${vidi ? senHtml : `<section class="vr-box"><h2>Vláda a opozice</h2><p class="muted">Složení vlády a opozice se tu objeví, až ho učitel zapíše po koaličním jednání.</p></section>`}
       </div>
-      ${vidi ? `<div class="vr-grid">${vladaHtml}</div>${zakonHtml}${opoHtml}${klubyHtml}` : ""}
+      ${vidi ? `<div class="vr-grid">${vladaHtml}</div>${zakonHtml}${opoHtml}` : ""}
       ${ucitel && rep.updated_at ? `<p class="hint">Naposledy upraveno ${new Date(rep.updated_at).toLocaleString("cs-CZ")}.</p>` : ""}
     </div>`;
     document.querySelectorAll("#rp-tr button").forEach((b) => b.addEventListener("click", () => { st.T = b.dataset.t; history.replaceState(null, "", "#republika-" + st.T); kresli(); }));
@@ -320,12 +312,11 @@
           ${txt(`opozice.${x.id}.alternativa`, "Jakou alternativu nabízí", { wide: true, area: true })}</div>`).join("") || '<p class="muted">Všechny strany jsou v koalici.</p>'}
       </section>
 
-      <section class="vr-box"><h2>7. Kluby a Senát</h2>
-        <div class="qwrap"><table class="vr-tab rp-tab rp-ftab"><thead><tr><th>Strana</th><th>Předseda(kyně) klubu</th><th>Řečník(ice)</th><th>Senátor(ka)</th><th class="num">Křesla v Senátu</th></tr></thead>
-        <tbody>${kPol.concat(oPol).map((x) => `<tr><td>${esc(x.nazev)}</td>
-          <td>${osobySel(`funkce.${x.id}.klub`, "", [x.id])}</td><td>${osobySel(`funkce.${x.id}.recnik`, "", [x.id])}</td><td>${osobySel(`funkce.${x.id}.senator`, "", [x.id])}</td>
+      <section class="vr-box"><h2>7. Senát</h2>
+        <div class="qwrap"><table class="vr-tab rp-tab rp-ftab"><thead><tr><th>Strana</th><th class="num">Křesla v Senátu</th></tr></thead>
+        <tbody>${kPol.concat(oPol).map((x) => `<tr><td>${esc(x.nazev)}${koalice.includes(x.id) ? ' <span class="muted">koalice</span>' : ""}</td>
           <td class="num"><input type="number" class="rp-num" min="0" max="81" data-sen="${esc(x.id)}" value="${Number(sen[x.id]) || 0}"></td></tr>`).join("")}</tbody>
-        <tfoot><tr><td colspan="4">Celkem (má být ${SENAT})</td><td class="num"><b id="rp-sensum">${senSum}</b></td></tr></tfoot></table></div>
+        <tfoot><tr><td>Celkem (má být ${SENAT})</td><td class="num"><b id="rp-sensum">${senSum}</b></td></tr></tfoot></table></div>
         <p class="hint">${d.senat ? "Křesla v Senátu jsou zadaná ručně." : `Předvyplněno podle pravidla: koalice ${SENAT_KOALICE}, opozice ${SENAT_OPOZICE}, uvnitř poměrně podle mandátů, strana pod 5 % pevně ${SENAT_POD5}.`}
           <button type="button" class="btn small ghost" id="rp-senreset">Přepočítat podle pravidla</button></p>
       </section>` : ""}
