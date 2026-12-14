@@ -479,13 +479,14 @@
       ${i.stop ? `<div class="stop"><h3>Kdo ji může zastavit a čím</h3><ul>${i.stop.map((d) => `<li>${md(d)}</li>`).join("")}</ul></div>` : ""}
       ${groups.map((g) => `<h3>${g[0]}</h3><ul class="rels">${g[1].map(relItem).join("")}</ul>`).join("")}
       ${i.now ? `<div class="now"><b>Ve funkci (stav k ${STAV})</b><br>${i.now.map(esc).join("<br>")}</div>` : ""}
-      ${i.ustava ? `<p class="ref">Ústava ČR: ${esc(i.ustava)}</p>` : ""}`;
+      ${i.ustava ? `<p class="ref">Ústava ČR: ${esc(i.ustava)}</p>` : ""}
+      ${i.more ? `<p><a class="inl c-${p === "people" ? "people" : p}" href="${i.more[0]}">${esc(i.more[1])}</a></p>` : ""}`;
   }
 
   function asideEdge(id) {
     const e = EDGES.find((x) => x.id === id);
     const chip = (nid) => { const p = INST[nid].power; return `<button type="button" class="chip c-${p === "people" ? "people" : p}" data-id="${nid}">${esc(shortName(nid))}</button>`; };
-    const linkName = { "volby/ps": "volby do Sněmovny", "volby/senat": "volby do Senátu", "volby/prezident": "volba prezidenta", "volby/obce": "obecní volby", "volby/kraje": "krajské volby", zakon: "cesta zákona" };
+    const linkName = { "volby/ps": "volby do Sněmovny", "volby/senat": "volby do Senátu", "volby/prezident": "volba prezidenta", "volby/obce": "obecní volby", "volby/kraje": "krajské volby", zakon: "cesta zákona", "vlada/vznik": "jak vzniká vláda" };
     return `
       <a class="btn-back" href="#mapa">Zpět na přehled</a>
       <p class="pw" style="color:var(--k-${e.kind})">${esc(KINDS[e.kind].name)}${e.key ? `, šipka ${e.key}` : ""}</p>

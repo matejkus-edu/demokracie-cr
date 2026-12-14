@@ -4,6 +4,7 @@ Studijní web pro Global Citizenship (H-GLC), třídy L1B a L1C, blok 4 Demokrac
 
 - **Dělba moci** (`#mapa`): interaktivní schéma ústavních institucí a jejich vztahů. Režim *Jádro z hodiny* odpovídá schématu z hodiny 4.4 (šipky A–H), *Celé schéma* přidává NKÚ, ČNB, ombudsmana, média veřejné služby a další vztahy. Každá instituce má detail s fakty, pravomocemi, brzdami a vztahy. Pod schématem jsou pojistky demokracie.
 - **Volby** (`#volby`): všechny volby v ČR, volební kalendář, principy volebního práva, poměrný a většinový systém a kalkulačka přepočtu hlasů na mandáty (d'Hondt i krajská metoda) s grafem Sněmovny.
+- **Vláda** (`#vlada`, kotvy `#vlada-vznik`, `-slozeni`, `-cinnost`, `-konec`, `-opozice`, `-pojmy`): vláda v dělbě moci (data z `INST.vlada`), jak vzniká po volbách do Sněmovny, složení, činnost, konec vlády, role opozice a pojmy. Texty jsou v `assets/vlada.js`.
 - **Cesta zákona** (`#zakon`): legislativní proces s volbami na rozcestích (Senát, Sněmovna, prezident) pro běžný zákon, ústavní zákon, volební zákon a státní rozpočet.
 
 - **Harmonogram** (`#harmonogram`, „Cesta demokratickým státem“): tematické bloky 4.1–4.7 s daty hodin pro L1B a L1C, v nich epizody simulace E1–E4 a jejich úkoly (v hodině / doma, termín, váha v hodnocení strany). Data v `assets/data-harmonogram.js`.

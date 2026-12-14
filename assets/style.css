@@ -1187,3 +1187,70 @@ a.cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
   .rp-cilrow { grid-template-columns: minmax(0, 1fr); }
   .rp-cesta li { flex-basis: 25%; min-width: 0; }
 }
+
+/* ================= VLÁDA (studijní stránka) ================= */
+.gv-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 22px; }
+.gv-nav a { font-family: var(--sans); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; background: var(--surface); }
+.gv-nav a:hover { border-color: var(--exec); color: var(--exec); }
+.gv-card { background: var(--surface); border: 1px solid var(--hair); border-top: 4px solid var(--exec); border-radius: 18px; box-shadow: var(--shadow); padding: 26px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; scroll-margin-top: 90px; }
+.gv-card h2 { margin: 0 0 8px; }
+.gv-card ul { padding-left: 20px; margin: 0; }
+.gv-card li { margin: 0 0 10px; }
+.gv-card .facts { grid-template-columns: 120px 1fr; margin: 14px 0 0; }
+.section[id^="v-"] { scroll-margin-top: 70px; }
+.gv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.gv-item { background: var(--surface); border: 1px solid var(--hair); border-left: 4px solid var(--exec); border-radius: 14px; padding: 16px 20px; }
+.gv-item h3 { margin: 0 0 6px; font-size: 18px; }
+.gv-item p { margin: 0; font-size: 15.5px; line-height: 1.7; }
+.gv-item .ref { margin-top: 8px; font-size: 12.5px; }
+.gv-item.mimo { border-left-style: dashed; }
+.gv-item.mimo h3::after { content: "mimo Ústavu"; font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: 3px; }
+.gv-item.opo { border-left-color: var(--leg); }
+.gv-list { max-width: 760px; padding-left: 20px; margin: 0; }
+.gv-list li { margin: 0 0 10px; font-size: 16px; line-height: 1.7; }
+.gv-pojmy { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 28px; margin: 0 0 30px; }
+.gv-pojmy > div { border-top: 1px solid var(--line); padding: 12px 0; }
+.gv-pojmy dt { font-weight: 900; font-size: 17px; margin: 0 0 4px; }
+.gv-pojmy dd { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink); }
+@media (max-width: 880px) {
+  .gv-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .gv-card .facts { grid-template-columns: minmax(0, 1fr); }
+}
+/* lišta s 8 záložkami (po přidání Vláda): na úzkých displejích těsněji, ať se vejde i Deník */
+@media (max-width: 440px) {
+  .site-in { padding-left: 10px !important; padding-right: 10px !important; gap: 4px; }
+  .tabs { gap: 2px; }
+  .tabs a { padding: 6px 4px; }
+}
+@media (max-width: 440px) {
+  .tabs a { font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .tabs a { padding: 6px 3px; font-size: 12.5px; }
+}
+@media (max-width: 370px) {
+  .tabs { gap: 0; }
+  .tabs a { padding: 5px 3px; font-size: 12px; }
+}
+@media (max-width: 620px) and (min-width: 441px) {
+  .tabs { gap: 2px; }
+  .tabs a { font-size: 13.5px; }
+  .tabs a { padding: 6px 5px; }
+  .tsep { margin: 0 3px; }
+  .acct { padding: 6px; display: grid; place-items: center; }
+  .acct .sm, .acct .lg, .acct .nm { display: none !important; }
+  .acct .ico { display: block; }
+}
+@media (max-width: 480px) {
+  .brand, .tsep { display: none; }
+  .site-in .tabs { margin-left: 0 !important; }
+  .site-in { justify-content: space-between; }
+}
+@media (max-width: 880px) {
+  .brand-t { display: none; }
+  .acct .lg { display: none; }
+  .acct .sm { display: inline; }
+}
+@media (max-width: 880px) and (min-width: 621px) {
+  .tabs a { padding: 7px 8px; }
+}

@@ -166,7 +166,8 @@ window.INST = {
     now: [
       "Předseda vlády: Andrej Babiš (ANO). Vládu tvoří ANO, SPD a Motoristé sobě, důvěru získala 15. 1. 2026 (108 hlasů)."
     ],
-    ustava: "čl. 67–80"
+    ustava: "čl. 67–80",
+    more: ["#vlada", "Víc o vládě: jak vzniká, z čeho se skládá a co dělá"]
   },
 
   us: {
@@ -409,7 +410,7 @@ window.EDGES = [
 
   // B jmenuje
   { id: "jm-vlada", from: "prezident", to: "vlada", kind: "vznik", verb: "jmenuje", key: "B", core: true,
-    text: "Prezident jmenuje předsedu vlády a na jeho návrh ministry. Obvykle jmenuje premiérem lídra strany nebo koalice, která může ve Sněmovně získat většinu.", ref: "čl. 68" },
+    text: "Prezident jmenuje předsedu vlády a na jeho návrh ministry. Obvykle jmenuje premiérem lídra strany nebo koalice, která může ve Sněmovně získat většinu.", ref: "čl. 68", link: "vlada/vznik" },
   { id: "jm-us", from: "prezident", to: "us", kind: "vznik", verb: "jmenuje", key: "B", core: true,
     text: "Prezident jmenuje soudce Ústavního soudu na 10 let, ale jen se souhlasem Senátu.", ref: "čl. 84" },
   { id: "jm-soudy", from: "prezident", to: "soudy", kind: "vznik", verb: "jmenuje", key: "B", core: true,
@@ -421,7 +422,7 @@ window.EDGES = [
 
   // D kontroluje
   { id: "duvera", from: "ps", to: "vlada", kind: "brzda", verb: "vyslovuje (ne)důvěru", key: "D", core: true,
-    text: "Vláda musí do 30 dnů od jmenování získat důvěru Sněmovny. Sněmovna jí může kdykoli vyslovit nedůvěru (101 hlasů) a vláda pak musí odstoupit. Poslanci mohou ministry interpelovat.", ref: "čl. 68, 72, 53" },
+    text: "Vláda musí do 30 dnů od jmenování získat důvěru Sněmovny. Sněmovna jí může kdykoli vyslovit nedůvěru (101 hlasů) a vláda pak musí odstoupit. Poslanci mohou ministry interpelovat.", ref: "čl. 68, 72, 53", link: "vlada/vznik" },
 
   // E rozpouští
   { id: "rozpust", from: "prezident", to: "ps", kind: "brzda", verb: "rozpouští", key: "E", core: true,
