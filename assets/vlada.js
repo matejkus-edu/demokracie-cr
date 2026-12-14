@@ -143,7 +143,6 @@
 
   function render(arg) {
     const I = (window.INST || {}).vlada || {};
-    const facts = (I.facts || []).map((f) => `<dt>${esc(f[0])}</dt><dd>${md(f[1])}</dd>`).join("");
     A().main.innerHTML = `
     <div class="wrap">
       <div class="page-head"><div>
@@ -155,18 +154,19 @@
         <a href="#vlada-cinnost">Co dělá</a><a href="#vlada-konec">Jak končí</a><a href="#vlada-opozice">Opozice</a><a href="#vlada-pojmy">Pojmy</a>
       </nav>
       <section class="gv-card" id="v-moc">
-        <div>
+        <div class="gv-hlava">
           <p class="pw c-exec">Výkonná moc</p>
           <h2>Vláda v dělbě moci</h2>
           <p class="lead2">${md(I.lead || "")}</p>
-          ${facts ? `<dl class="facts">${facts}</dl>` : ""}
-          ${I.now ? `<div class="now"><b>Ve funkci (stav k ${esc(window.STAV || "")})</b><br>${I.now.map(esc).join("<br>")}</div>` : ""}
-          <p><a class="inl c-exec" href="#mapa-vlada">Ukázat vládu ve schématu dělby moci</a></p>
         </div>
-        <div>
-          ${I.does ? `<h3>Co dělá</h3><ul>${I.does.map((d) => `<li>${md(d)}</li>`).join("")}</ul>` : ""}
-          ${I.stop ? `<div class="stop"><h3>Kdo ji může zastavit a čím</h3><ul>${I.stop.map((d) => `<li>${md(d)}</li>`).join("")}</ul></div>` : ""}
-          ${I.ustava ? `<p class="ref">Ústava ČR: ${esc(I.ustava)}</p>` : ""}
+        ${I.facts ? `<dl class="gv-fakta">${I.facts.map((f) => `<div><dt>${esc(f[0])}</dt><dd>${md(f[1])}</dd></div>`).join("")}</dl>` : ""}
+        <div class="gv-dva">
+          ${I.does ? `<div class="gv-blok"><h3>Co dělá</h3><ul>${I.does.map((d) => `<li>${md(d)}</li>`).join("")}</ul></div>` : ""}
+          ${I.stop ? `<div class="gv-blok stop"><h3>Kdo ji může zastavit a čím</h3><ul>${I.stop.map((d) => `<li>${md(d)}</li>`).join("")}</ul></div>` : ""}
+        </div>
+        <div class="gv-pata">
+          ${I.now ? `<p class="gv-now"><b>Ve funkci (stav k ${esc(window.STAV || "")}):</b> ${I.now.map(esc).join(" ")}</p>` : ""}
+          <p class="gv-odkazy">${I.ustava ? `<span class="ref">Ústava ČR: ${esc(I.ustava)}</span>` : ""}<a class="inl c-exec" href="#mapa-vlada">Ukázat vládu ve schématu dělby moci</a></p>
         </div>
       </section>
     </div>
