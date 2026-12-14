@@ -1329,3 +1329,4 @@ a.cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .rp-skup span { display: inline-flex; align-items: center; gap: 6px; }
 .rp-skup i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .rp-sbar span.hranice { margin-right: 6px; }
+.gv-napr { font-family: var(--sans); font-size: 13px; color: var(--muted); }

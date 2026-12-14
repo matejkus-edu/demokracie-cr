@@ -88,7 +88,7 @@
         <div class="gv-uzel gv-sprava">
           <h3>Ministerstva a státní správa</h3>
           <p>Ministerstva jsou ústřední úřady státní správy. Připravují zákony ve své oblasti a řídí podřízené úřady, které stát zajišťují v praxi:</p>
-          <ul class="gv-urady">${URADY.map((u) => `<li><span class="gv-z">ministerstvo ${esc(u[0])}</span><span class="gv-do" aria-hidden="true">→</span><span>${esc(u[1])}</span></li>`).join("")}</ul>
+          <ul class="gv-urady">${URADY.map((u) => `<li><span class="gv-z">ministerstvo ${esc(u[0])}</span><span class="gv-do" aria-hidden="true">→</span><span><span class="gv-napr">např.</span> ${esc(u[1])}</span></li>`).join("")}</ul>
         </div>
         <aside class="gv-uzel gv-kr">
           <p class="gv-pozice">mimo Ústavu</p>
