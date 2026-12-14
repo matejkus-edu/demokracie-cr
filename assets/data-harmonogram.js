@@ -108,27 +108,18 @@ window.HARMONOGRAM = {
     },
     {
       t: "Legislativní proces (4.8)",
-      hodiny: { L1C: ["2026-12-14", "2027-01-04"], L1B: ["2026-12-15", "2027-01-05"] },
+      hodiny: { L1C: ["2026-12-14"], L1B: ["2026-12-15"] },
       teorie: ["#zakon", "Cesta zákona"],
-      pozn: "Začíná už v hodině 4.7 prvním čtením vlajkového zákona vlády. Přes Vánoce zákon projednává výbor Sněmovny.",
+      pozn: "Probíhá v téže hodině jako 4.7. Vlajkový zákon vlády projde všemi třemi čteními ve Sněmovně a zamíří do Senátu. Tím simulace končí.",
       epizody: [
         {
-          k: "E4", t: "Legislativní proces (1. čtení)",
-          hodiny: { L1C: ["2026-12-14"], L1B: ["2026-12-15"] },
+          k: "E4", t: "Legislativní proces (čtení ve Sněmovně)",
           ukoly: [
-            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje. Zákon pak přes Vánoce projednává výbor.", odkaz: ["#republika", "Stav republiky"] },
-            { kde: "hodina", t: "Strany sepíší pozměňovací návrhy k vlajkovému zákonu vlády (nejvýš jeden za stranu). Předloží je ve 2. čtení v lednu." }
-          ]
-        },
-        {
-          k: "E4", t: "Legislativní proces (2. a 3. čtení, Senát a prezident)",
-          hodiny: { L1C: ["2027-01-04"], L1B: ["2027-01-05"] },
-          ukoly: [
+            { kde: "hodina", t: "1. čtení: ministr nebo ministryně předloží vlajkový zákon vlády, vyjádří se opozice a Sněmovna hlasuje.", odkaz: ["#republika", "Stav republiky"] },
+            { kde: "hodina", t: "Strany sepíší pozměňovací návrhy k vlajkovému zákonu vlády (nejvýš jeden za stranu)." },
             { kde: "hodina", t: "2. čtení: předkladatelé přednesou a zdůvodní pozměňovací návrhy." },
             { kde: "hodina", t: "3. čtení: Sněmovna hlasuje nejdřív o pozměňovacích návrzích, pak o zákonu jako celku." },
-            { kde: "hodina", t: "Senát: senátor nebo senátorka každé strany hlasuje váženým hlasem. Senát zákon schválí, zamítne, nebo vrátí Sněmovně s pozměňovacími návrhy." },
-            { kde: "hodina", t: "Prezident zákon podepíše, nebo vetuje. Zamítnutí Senátem i veto může Sněmovna přehlasovat 101 hlasy." },
-            { kde: "hodina", t: "Závěrečné ohlédnutí za simulací (společně ve třídě, bez deníkového zápisu)." }
+            { kde: "hodina", t: "Schválený zákon Sněmovna postoupí Senátu. Tady simulace končí. Co by se dělo dál v Senátu a u prezidenta, ukazuje Cesta zákona.", odkaz: ["#zakon", "Cesta zákona"] }
           ]
         }
       ]
