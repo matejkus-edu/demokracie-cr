@@ -383,7 +383,7 @@
   }
 
   /* sdílené pro stránku Stav republiky */
-  window.VOLBY = { rozdel, barvy, puloblouk, logo, okno: (t) => okno(t), paralelni, MANDATU, VETSINA };
+  window.VOLBY_SIM = { rozdel, barvy, puloblouk, logo, okno: (t) => okno(t), paralelni, MANDATU, VETSINA };
 
   /* ================= REGISTRACE ================= */
   window.EXTRA_PAGES = Object.assign(window.EXTRA_PAGES || {}, {

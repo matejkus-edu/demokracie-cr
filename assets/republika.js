@@ -7,7 +7,7 @@
 
   const A = () => window.APP;
   const S = () => window.SIM;
-  const V = () => window.VOLBY;
+  const V = () => window.VOLBY_SIM;
   const esc = (s) => A().esc(s == null ? "" : s);
   const TRIDY = ["L1B", "L1C"];
   const SENAT = 81, SENAT_VETSINA = 41, SENAT_KOALICE = 36, SENAT_OPOZICE = 45, SENAT_POD5 = 10;
@@ -94,7 +94,7 @@
   async function render(arg) {
     if (!S().ready) return hlaska("Stav republiky", "Načítám…");
     if (!S().profil) return hlaska("Stav republiky", 'Přehled uvidíš po přihlášení kódem z lístečku. <a class="inl" href="#ucet">Přihlásit se</a>');
-    if (!window.VOLBY) return hlaska("Stav republiky", "Nepodařilo se načíst výpočet mandátů. Obnov stránku.");
+    if (!window.VOLBY_SIM) return hlaska("Stav republiky", "Nepodařilo se načíst výpočet mandátů. Obnov stránku.");
     try { await nacti(); } catch (e) { return hlaska("Stav republiky", "Nepodařilo se načíst: " + esc(e.message)); }
     if (arg && TRIDY.includes(arg)) st.T = arg;
     if (!st.T) st.T = S().profil.trida || "L1B";
