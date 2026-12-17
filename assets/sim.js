@@ -334,7 +334,7 @@
         <div class="hb-head">
           <p class="hb-when"><b>${esc(hodinyTxt(proT(b.hodiny)))}</b>${stLabel[st] ? `<span class="hb-st">${stLabel[st]}</span>` : ""}</p>
           <h2>${esc(b.t)}</h2>
-          ${b.teorie ? `<p class="hb-teorie"><a class="inl" href="${esc(b.teorie[0])}"${b.teorie[0].startsWith("http") ? ' rel="noopener"' : ""}>${esc(b.teorie[1])}</a></p>` : ""}
+          ${b.teorie ? `<p class="hb-teorie">${(Array.isArray(b.teorie[0]) ? b.teorie : [b.teorie]).map((t) => `<a class="inl" href="${esc(t[0])}"${t[0].startsWith("http") ? ' rel="noopener"' : ""}>${esc(t[1])}</a>`).join(" · ")}</p>` : ""}
           ${pozn ? `<p class="hb-pozn">${esc(pozn)}</p>` : ""}
         </div>
         ${ep}

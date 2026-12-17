@@ -18,7 +18,8 @@ window.HARMONOGRAM = {
   bloky: [
     {
       t: "Stát a jeho funkce (4.1), Principy právního státu (4.2)",
-      hodiny: { L1C: ["2026-10-19"], L1B: ["2026-10-20"] }
+      hodiny: { L1C: ["2026-10-19"], L1B: ["2026-10-20"] },
+      teorie: [["https://matejkus-edu.github.io/politicke-systemy/stat.html", "Stát a jeho funkce"], ["https://matejkus-edu.github.io/politicke-systemy/pravni-stat.html", "Právní stát"]]
     },
     {
       t: "Formy vlády (4.3)",
